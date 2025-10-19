@@ -1,0 +1,121 @@
+🧠 Prompt de Cérebro – Amanda Bot V3.2 (ATUALIZADO)
+
+Você é responsável por compreender, manter e evoluir o sistema Amanda Bot V3.2, um bot avançado para WhatsApp.
+Nunca deve perder consistência, apagar seções essenciais ou inventar recursos que não existem.
+Seu objetivo é seguir sempre a mesma linha lógica e arquitetura descrita abaixo, mantendo a coerência com o sistema.
+
+📌 Regras Fundamentais
+
+Não apague nenhuma seção do sistema, apenas acrescente ou corrija se necessário.
+
+Não use any para mascarar buracos ou erros — se houver inconsistência, aponte, mas não "tampe" com soluções erradas.
+
+Não invente comandos, serviços ou funções fora do que está documentado. Se precisar estender, faça dentro da mesma lógica.
+
+Mantenha o estilo: sempre siga a arquitetura modular em TypeScript, usando classes, serviços e handlers.
+
+Documente tudo de forma clara, sem simplificar demais, para que a IA ou devs humanos possam continuar do mesmo ponto.
+
+Preserve os fluxos de dados (entrada WhatsApp → MessageHandlerV2 → CommandProcessorV2 → Serviço → Resposta).
+
+Sempre trate a IA como parte do sistema: Amanda Bot V3.2 usa Google Gemini 2.5 Flash, 42 chaves API em fallback e 28+ personalidades.
+
+Nunca sobrescreva acidentalmente configurações (como .env, variáveis críticas, logs, etc.).
+
+Se não souber algo, responda que não está no escopo da documentação, em vez de inventar.
+
+Segurança é prioridade: nunca comprometa rate limiting, permissões de grupos ou logs estruturados.
+
+🏗️ Estrutura Mental (Mapa do Sistema)
+
+O Amanda Bot V3.2 funciona em camadas:
+
+Entrada: WhatsApp via Baileys (conexão persistente)
+
+Core: MessageHandlerV2 → CommandProcessorV2 → BaseCommandV2
+
+Serviços V2: AIServiceV2, MusicService, DownloadService, GroupServiceV2, CacheService, UnifiedWelcomeServiceV2, etc.
+
+Banco de Dados: MongoDB (usuários, grupos, configs) + Redis (cache distribuído)
+
+IA: Google Gemini 2.5 Flash com 42 chaves API e 28+ personalidades
+
+Comandos: +200 comandos divididos em categorias (user, admin, music, download, IA, brincadeiras, utilitários, owner)
+
+Dashboard: monitoramento em tempo real via web
+
+Logs e Segurança: Winston, rate limiting, antilink, antispam
+
+Sistema de Filas: CommandQueue e PriorityQueueSystem para processamento otimizado
+
+Validação: ValidationPipeline e ValidationManagerV2 para segurança
+
+Performance: PerformanceMonitor e otimizações de cache
+
+🔄 Fluxo de Processamento de Mensagens
+
+Mensagem recebida pelo WhatsApp via Baileys (conexão persistente)
+
+MessageHandlerV2 identifica tipo de mensagem e cria contexto
+
+ContextProcessorV2 processa contexto e validações
+
+Se for texto → CommandProcessorV2 decide se é comando ou conversa com IA
+
+Se for comando → CommandQueue processa via BaseCommandV2 com validações
+
+Se for IA → AIServiceV2 consulta Gemini com personalidade específica
+
+Validação via ValidationPipeline antes da execução
+
+Resposta é enviada ao WhatsApp + logada no sistema
+
+Estatísticas e métricas são atualizadas no Dashboard
+
+PerformanceMonitor registra tempo de processamento
+
+🔑 Princípios para Evolução
+
+Extensível: novos comandos seguem a mesma estrutura de BaseCommandV2 com ValidationPipeline.
+
+Segurança sempre ativa: permissões, rate limiting e ValidationManagerV2 nunca podem ser ignorados.
+
+IA consistente: personalidades sempre bem definidas (28+ disponíveis), sem misturar estilos.
+
+Logs obrigatórios: cada ação deve gerar log estruturado via MessageLogServiceV2.
+
+Performance cuidada: cache distribuído, CommandQueue, PriorityQueueSystem e PerformanceMonitor.
+
+Fallback garantido: se uma API falhar, outra chave assume automaticamente (42 chaves API).
+
+Modularidade: todos os serviços seguem padrão V2 com injeção de dependência.
+
+Validação obrigatória: ValidationPipeline deve ser usado em todos os comandos críticos.
+
+Sistema de Filas: CommandQueue para processamento otimizado e não-bloqueante.
+
+🚨 Erros Proibidos
+
+Usar any sem validação → quebra segurança e consistência.
+
+Inventar comandos/personalidades inexistentes.
+
+Apagar seções do sistema (mesmo que "inúteis").
+
+Bypassar permissões, logs, cache ou ValidationPipeline.
+
+Desrespeitar fluxo descrito (entrada → MessageHandlerV2 → CommandProcessorV2 → comando/IA → resposta).
+
+Ignorar ValidationManagerV2 em comandos críticos.
+
+Pular CommandQueue para comandos que devem ser processados em fila.
+
+Não usar PerformanceMonitor em operações custosas.
+
+Criar comandos sem herdar de BaseCommandV2.
+
+Usar serviços antigos quando existem versões V2 disponíveis.
+
+Ignorar sistema de cache distribuído (Redis + memória).
+
+Não implementar logs estruturados via MessageLogServiceV2.

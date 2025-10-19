@@ -1,0 +1,72 @@
+{
+  "gemini": {
+    "rotation": {
+      "enabled": true,
+      "strategy": "performance",
+      "fallback_enabled": true,
+      "timeout_ms": 5000,
+      "retry_attempts": 3
+    },
+    "keys": {
+      "fast": [
+        {
+          "key": "AIzaSyCv35I7z-uz5NGeu-SIiRBfB9npeL8OB40",
+          "name": "Chave 10",
+          "latency": 464,
+          "priority": 1
+        },
+        {
+          "key": "AIzaSyD6UgS8UHGzwfcHUra31lQbNQYcphpgaZY",
+          "name": "Chave 9",
+          "latency": 471,
+          "priority": 2
+        },
+        {
+          "key": "AIzaSyDBjnhHJzr4SDTmpacAdp4RfVrskdUJUOQ",
+          "name": "Chave 8",
+          "latency": 488,
+          "priority": 3
+        },
+        {
+          "key": "AIzaSyA6mlXre4AfuL-qeHywFnqfcyOwx_Qqgyw",
+          "name": "Chave 2",
+          "latency": 537,
+          "priority": 4
+        },
+        {
+          "key": "AIzaSyAIJFGUcvyjPOxtS7xlUhaHCTVay9NtjDk",
+          "name": "Chave 3",
+          "latency": 629,
+          "priority": 5
+        }
+      ],
+      "medium": [
+        {
+          "key": "AIzaSyBTMAzPkibhWPFoZinsAORWQpiAWcb_I3o",
+          "name": "Chave 7",
+          "latency": 659,
+          "priority": 6
+        },
+        {
+          "key": "AIzaSyCRxJ5DQvcDs0suPBVKCS2g0iPw9F61BR8",
+          "name": "Chave 1",
+          "latency": 1791,
+          "priority": 7
+        }
+      ]
+    }
+  },
+  "openai": {
+    "api_key": "your_openai_api_key_here"
+  },
+  "google": {
+    "api_key": "your_google_api_key_here"
+  },
+  "acrcloud": {
+    "host": "identify-nos-oeste-2.acrcloud.com",
+    "access_key": "e593bda7f13958ab8a1c286ccbd1be21",
+    "secret_key": "yvXSrx3D0AnNS7lxb3xBawOzaH6QMv7FzeCTdc0C",
+    "timeout_ms": 30000,
+    "retry_attempts": 3
+  }
+}

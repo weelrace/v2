@@ -1,0 +1,64 @@
+# Dependências
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Arquivos de build
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+
+# Cache e temporários
+cache/
+temp/
+*.tmp
+*.temp
+
+# Arquivos de sessão WhatsApp
+auth_info_baileys/
+store_data/
+auth_info.json
+
+# Downloads e mídia
+downloads/
+media/
+audio_cache/
+music_cache/
+
+# Arquivos de configuração sensíveis
+.env
+.env.local
+.env.production
+.env.development
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Arquivos de backup
+*.bak
+*.backup
+
+# Arquivos de teste
+test-results/
+coverage/
+
+# Arquivos específicos do Windows
+*.exe
+*.msi
+
+# Arquivos específicos do projeto
+conversation_history/
+historical/
